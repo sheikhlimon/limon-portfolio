@@ -12,7 +12,7 @@
 ## 2. Design System & Constraints
 
 - **Layout:** Flat lists with dashed dividers (`border-dashed border-gray-200 dark:border-gray-800/80`). Zero drop shadows. No boxed cards outside of dashboard panels.
-- **Typography:** Space Grotesk (`font-sans`) for prose/headings. CaskaydiaMono (`font-mono`) for code, identifiers, and syntax. Headings use lowercase with `## ` prefix.
+- **Typography:** Space Grotesk (`font-sans`) for prose/headings. CaskaydiaMono (`font-mono`) for code, identifiers, and syntax. Headings follow standard hierarchy (`##`, `###`) with natural title or sentence case.
 - **Palette:** Grayscale base. Catppuccin Mauve hover (`hover:text-mauve`) reserved strictly for Git PRs, issues, and project links.
 - **Motion:** Snappy `transition-colors` only. No heavy entrance animations or viewport scroll-snapping.
 - **Client/Server:** Never pass event handlers from Server to Client Components. Use native `<a>` for external links (`rel="noopener noreferrer"`).
