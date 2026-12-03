@@ -8,7 +8,7 @@ tags: ["backend", "fedora", "performance", "security"]
 
 For Fedora packagers who maintain over a thousand packages, loading the Packager Dashboard hits a single API endpoint (`/api/v2/packager_dashboard`). Under the hood, Oraculum queries roughly 5,500 cached rows across package metadata, Pagure pull requests, and Bugzilla tickets, merges them in Python, and serializes a 10 to 15 MB JSON response.
 
-Sending that much uncompressed JSON over the network stalled initial dashboard loads for heavy maintainers. Turning on HTTP compression seemed obvious, except the endpoint also handles authenticated security data.
+After a Fedora packager reported slow dashboard loads in the Matrix channel, inspecting the network payload showed we were sending that full uncompressed JSON response all at once. Turning on HTTP compression seemed obvious, except the endpoint also handles authenticated security data.
 
 ## the security constraint
 
