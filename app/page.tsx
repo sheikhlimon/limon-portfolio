@@ -74,8 +74,7 @@ function ProjectsList() {
 }
 
 function WritingList() {
-  const allPosts = getPosts()
-  const posts = allPosts.slice(0, 5)
+  const posts = getPosts().filter((post) => post.type === "log")
 
   if (posts.length === 0) return null
 
@@ -85,14 +84,12 @@ function WritingList() {
         <h2 className="section-heading text-gray-500 dark:text-gray-400">
           <span className="text-gray-300 dark:text-gray-700">## </span>logs
         </h2>
-        {allPosts.length > 5 && (
-          <Link
-            href="/posts"
-            className="text-sm font-mono text-gray-400 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white transition-colors"
-          >
-            view all →
-          </Link>
-        )}
+        <Link
+          href="/posts?filter=engineering-logs"
+          className="text-sm font-mono text-gray-400 hover:text-gray-900 dark:text-gray-500 dark:hover:text-white transition-colors"
+        >
+          view all →
+        </Link>
       </div>
 
       <div className="flex flex-col">
